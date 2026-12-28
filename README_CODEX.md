@@ -1,4 +1,4 @@
-# Twinkle × BioEmu2 — run package
+# Twinkle × BioEmu2 — reference notes
 
 **Handing this to an agent? Give it `PROMPT.md`.** That file is the tool-agnostic hand-off:
 it works for Codex, Gemini, or any coding assistant, and states the constraints that matter
@@ -13,7 +13,7 @@ been run and this package contains no sampled data.**
 
 Open `outputs/Twinkle_BioEmu2_colab_monomer_dimer.ipynb` in Google Colab
 (Runtime → Change runtime type → **GPU**) and work top to bottom. It installs BioEmu2 at
-the pinned commit, mounts Drive so a disconnect loses nothing, uploads this zip, fetches
+the pinned commit, mounts Drive so a disconnect loses nothing, clones this repo, fetches
 the checkpoint, runs one system as a measurement, then a batch you choose.
 
 Order matters: **run cell 7 (a single system) before the cell 8 batch.** It prints seconds

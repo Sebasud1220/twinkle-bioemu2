@@ -1,18 +1,26 @@
 # Hand-off prompt — Twinkle × BioEmu2
 
-Paste this whole file to Codex, Gemini, or any coding agent, with the zip extracted. It is
-written to be tool-agnostic: no step assumes a particular assistant. A human can follow it
-just as well.
+For Codex, Gemini, Antigravity, or any coding agent. Tool-agnostic: no step assumes a
+particular assistant, and a human can follow it just as well.
+
+    git clone https://github.com/Sebasud1220/twinkle-bioemu2
+    cd twinkle-bioemu2
+    ./setup.sh
+
+`setup.sh` regenerates every input — 234 hexamer systems, 874 extra systems, the thirteen
+alignments, the run plan, token counts and the reference structures — in about a minute.
+They are build output, deliberately not committed; `build.py --check` verifies the
+regeneration byte-for-byte. Run it before anything else.
 
 ---
 
 ## Your task
 
 Run Microsoft BioEmu2 equilibrium sampling on human Twinkle helicase constructs, using the
-prepared inputs in this package, then run the supplied analysis over the samples.
+prepared inputs in this repository, then run the supplied analysis over the samples.
 
-Everything needed is here. **Nothing is missing and nothing needs downloading except the
-model checkpoint.** Do not regenerate inputs, do not redesign the matrix, do not substitute
+Everything needed is here once `setup.sh` has run. **Nothing is missing and nothing needs
+downloading except the model checkpoint.** Do not regenerate inputs, do not redesign the matrix, do not substitute
 another structure predictor.
 
 ## Hard constraints — do not violate these
