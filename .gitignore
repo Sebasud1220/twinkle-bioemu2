@@ -1,0 +1,13 @@
+# Build output of build.py / build_extra.py / derive_msas.py / make_plan.py.
+# Reproduced exactly by ./setup.sh; build.py --check verifies byte-for-byte.
+twinkle_bioemu2/generated/
+generated_extra/
+alignments/
+run_plan.csv
+token_counts.csv
+runs/
+progress.csv
+refs/
+.venv/
+__pycache__/
+*.pyc

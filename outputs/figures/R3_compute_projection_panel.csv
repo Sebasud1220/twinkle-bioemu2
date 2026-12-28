@@ -1,0 +1,9 @@
+figure,draws_per_condition,seconds_per_sample,gpu_hours_b200
+R3b,20,5.0,10.4
+R3b,50,5.0,20.2
+R3b,100,5.0,36.4
+R3b,200,5.0,68.9
+R3b,20,20.0,29.9
+R3b,50,20.0,68.9
+R3b,100,20.0,133.9
+R3b,200,20.0,263.9

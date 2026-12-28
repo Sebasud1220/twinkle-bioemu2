@@ -1,0 +1,6 @@
+alignments/
+runs/
+*.xtc
+*.pt
+*.ckpt
+__pycache__/
