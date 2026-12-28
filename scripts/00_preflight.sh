@@ -1,7 +1,10 @@
 #!/usr/bin/env bash
 # Verify a GPU host before spending allocation. Prints a PASS/FAIL line per check.
 set -uo pipefail
-PKG="${TWINKLE_PKG:?set TWINKLE_PKG to the twinkle_bioemu2 folder}"
+PKG="${TWINKLE_PKG:-$(cd "$(dirname "$0")/.." && pwd)/twinkle_bioemu2}"
+[ -f "$PKG/build.py" ] || { echo "set TWINKLE_PKG to the twinkle_bioemu2 folder"; exit 1; }
+# setup.sh writes the alignments at the repository root, keeping twinkle_bioemu2/ unmodified
+ALN="${TWINKLE_ALIGNMENTS:-$(cd "$(dirname "$0")/.." && pwd)/alignments}"
 ok(){ printf 'PASS  %s\n' "$1"; }; bad(){ printf 'FAIL  %s\n' "$1"; FAILED=1; }
 FAILED=0
 [[ "$(uname -s)" == Linux ]] && ok "Linux host" || bad "Linux host required"
@@ -16,7 +19,7 @@ python -c "import bioemu2" 2>/dev/null && ok "bioemu2 importable" || bad "bioemu
 miss=0
 for f in "$PKG"/generated/fasta/*.fasta; do
   c=$(basename "$f" .fasta)
-  [[ -s "$PKG/alignments/$c.a3m" ]] || { miss=$((miss+1)); echo "      missing alignments/$c.a3m"; }
+  [[ -s "$ALN/$c.a3m" ]] || { miss=$((miss+1)); echo "      missing alignments/$c.a3m"; }
 done
 [[ $miss -eq 0 ]] && ok "13 local A3M alignments present" || bad "$miss local A3M alignments missing"
 python -I "$PKG/build.py" --check --parse >/dev/null 2>&1 \
